@@ -58,7 +58,7 @@ const toc = computed<TocLink[]>(() => [
 
       <Tabs v-if="itemHasPreview" default-value="preview" class="gap-4">
         <div class="flex items-center justify-between gap-2">
-          <TabsList variant="line">
+          <TabsList>
             <TabsTrigger value="preview"><AppWindow />Preview</TabsTrigger>
             <TabsTrigger value="code"><Code />Code</TabsTrigger>
           </TabsList>
@@ -78,7 +78,7 @@ const toc = computed<TocLink[]>(() => [
           Installation
         </h2>
         <Tabs default-value="cli" class="gap-4">
-          <TabsList variant="line">
+          <TabsList>
             <TabsTrigger value="cli"><Terminal />CLI</TabsTrigger>
             <TabsTrigger value="manual"><Files />Manual</TabsTrigger>
           </TabsList>
