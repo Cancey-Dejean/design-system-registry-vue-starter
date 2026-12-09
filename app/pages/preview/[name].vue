@@ -7,6 +7,8 @@ import { resolvePreview } from "~/lib/registry/preview-map";
 definePageMeta({ layout: false });
 const route = useRoute();
 const name = computed(() => String(route.params.name));
+// The docs fullscreen dialog renders this document at device widths and needs it to scroll.
+const fullscreen = computed(() => route.query.mode === "fullscreen");
 const loader = computed(() => resolvePreview(name.value));
 const preview = computed(() => (loader.value ? defineAsyncComponent(loader.value) : undefined));
 const failed = ref(false);
@@ -15,7 +17,10 @@ useAccentTheme();
 useSeoMeta({ robots: "noindex, nofollow" });
 useHead({
   title: "Component preview",
-  bodyAttrs: { "data-registry-preview": "", style: "margin:0;overflow:hidden" },
+  bodyAttrs: {
+    "data-registry-preview": "",
+    style: computed(() => (fullscreen.value ? "margin:0" : "margin:0;overflow:hidden")),
+  },
   script: [{ innerHTML: "window.__NUXT_DEVTOOLS_DISABLE__=true", tagPosition: "head" }],
 });
 
@@ -42,7 +47,8 @@ onErrorCaptured(() => {
 
 <template>
   <div
-    class="relative isolate flex min-h-screen w-full items-center justify-center p-8"
+    class="relative isolate flex w-full items-center justify-center p-8"
+    :class="fullscreen ? 'min-h-dvh' : 'min-h-screen'"
     :data-registry-preview-ready="ready && !failed ? name : undefined"
     :data-registry-preview-error="failed || !preview ? name : undefined"
   >

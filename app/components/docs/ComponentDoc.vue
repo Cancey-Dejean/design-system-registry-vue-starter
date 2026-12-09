@@ -10,6 +10,7 @@ import DocsPageHeader from "./DocsPageHeader.vue";
 import DocsTableOfContents from "./DocsTableOfContents.vue";
 import InstallCommand from "./InstallCommand.vue";
 import ManualInstall from "./ManualInstall.vue";
+import PreviewFullscreen from "./PreviewFullscreen.vue";
 
 interface RegistryItemDocFile {
   path: string;
@@ -56,10 +57,13 @@ const toc = computed<TocLink[]>(() => [
       />
 
       <Tabs v-if="itemHasPreview" default-value="preview" class="gap-4">
-        <TabsList variant="line">
-          <TabsTrigger value="preview"><AppWindow />Preview</TabsTrigger>
-          <TabsTrigger value="code"><Code />Code</TabsTrigger>
-        </TabsList>
+        <div class="flex items-center justify-between gap-2">
+          <TabsList variant="line">
+            <TabsTrigger value="preview"><AppWindow />Preview</TabsTrigger>
+            <TabsTrigger value="code"><Code />Code</TabsTrigger>
+          </TabsList>
+          <PreviewFullscreen :name="item.name" :title="item.title" />
+        </div>
         <TabsContent value="preview">
           <ComponentPreview :name="item.name" />
         </TabsContent>
