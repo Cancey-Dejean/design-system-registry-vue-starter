@@ -60,8 +60,8 @@ async function resetFilters() {
     </header>
 
     <Tabs v-if="!isComponents" :model-value="category" @update:model-value="selectCategory">
-      <div class="overflow-x-auto border-b pb-1">
-        <TabsList variant="line" aria-label="Block categories">
+      <div class="overflow-x-auto pb-1">
+        <TabsList aria-label="Block categories">
           <TabsTrigger value="all"
             >All blocks <Badge variant="secondary">{{ catalog.items.length }}</Badge></TabsTrigger
           >
